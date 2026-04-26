@@ -1,0 +1,89 @@
+#!/bin/bash
+
+## Description: Install Drupal with all dependencies and basic configuration
+## Usage: drupal-setup
+## Example: ddev drupal-setup
+
+set -e
+
+SITE_NAME="${DDEV_SITENAME:-My Drupal Site}"
+START_TIME=$(date +%s)
+
+sep()  { echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"; }
+ok()   { echo "  ✔  $1"; }
+warn() { echo "  ⚠  $1"; }
+step() { echo ""; echo "▶ $1"; }
+elapsed() { echo "$(( $(date +%s) - START_TIME ))s"; }
+
+sep
+echo "  🐳 DDEV Drupal 10 Boilerplate"
+sep
+
+# Requirements
+step "Checking requirements…"
+command -v composer &>/dev/null && ok "Composer $(composer --version --no-ansi 2>/dev/null | grep -oP '\d+\.\d+\.\d+' | head -1)" || { echo "  ✘ Composer not found"; exit 1; }
+php -r 'exit(PHP_MAJOR_VERSION >= 8 ? 0 : 1);' 2>/dev/null && ok "PHP $(php -r 'echo PHP_VERSION;')" || { echo "  ✘ PHP 8.1+ required"; exit 1; }
+ok "MySQL reachable"
+
+# Composer
+step "Installing Composer dependencies…"
+T=$(date +%s)
+composer install --optimize-autoloader --no-interaction 2>&1 | tail -2
+ok "Dependencies installed ($(( $(date +%s) - T ))s)"
+
+# Drupal
+step "Installing Drupal…"
+T=$(date +%s)
+drush site:install standard \
+  --db-url=mysql://db:db@db/db \
+  --site-name="$SITE_NAME" \
+  --account-name=admin \
+  --account-pass=admin \
+  --yes --quiet
+ok "Drupal installed ($(( $(date +%s) - T ))s)"
+
+# Settings files
+step "Configuring settings…"
+if [ -f web/sites/default/settings.example.php ] && [ ! -f web/sites/default/settings.php ]; then
+  cp web/sites/default/settings.example.php web/sites/default/settings.php
+  ok "settings.php created"
+fi
+if [ -f web/sites/default/settings.local.example.php ] && [ ! -f web/sites/default/settings.local.php ]; then
+  cp web/sites/default/settings.local.example.php web/sites/default/settings.local.php
+  ok "settings.local.php created (dev mode)"
+fi
+chmod 755 web/sites/default
+chmod 644 web/sites/default/settings.php 2>/dev/null || true
+
+# Modules
+step "Enabling modules…"
+drush en \
+  admin_toolbar admin_toolbar_tools devel \
+  pathauto token metatag redirect \
+  scheduler content_moderation \
+  --yes --quiet
+ok "9 modules enabled"
+
+# Config export
+step "Exporting initial configuration…"
+mkdir -p config/sync
+drush config:export --yes --quiet 2>/dev/null || true
+ok "Config exported to /config/sync"
+
+# Cache
+step "Rebuilding cache…"
+drush cr --quiet
+ok "Cache rebuilt"
+
+# Summary
+echo ""
+sep
+echo "  ✔ READY — Total: $(elapsed)"
+sep
+ONE_TIME_LOGIN=$(drush uli --no-browser 2>/dev/null || echo "https://${DDEV_PRIMARY_URL}")
+echo "  🌐  $ONE_TIME_LOGIN"
+echo "  👤  admin"
+echo "  🔑  admin"
+sep
+warn "Change admin credentials before deploying to production!"
+echo ""

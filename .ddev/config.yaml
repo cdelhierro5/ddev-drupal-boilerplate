@@ -1,0 +1,23 @@
+name: drupal-boilerplate
+type: drupal10
+docroot: web
+php_version: "8.3"
+webserver_type: nginx-fpm
+database:
+  type: mysql
+  version: "8.0"
+composer_version: "2"
+
+# Increase memory limits for Drupal
+web_environment:
+  - PHP_MEMORY_LIMIT=512M
+  - DRUSH_OPTIONS_URI=$DDEV_PRIMARY_URL
+
+# Common ports (change if conflicts)
+router_http_port: "80"
+router_https_port: "443"
+
+# Enable hooks
+hooks:
+  post-start:
+    - exec: "[ -f /var/www/html/web/sites/default/settings.php ] && echo 'Already installed' || echo 'Run: ddev drupal-setup'"

@@ -1,0 +1,33 @@
+# Drupal
+web/core
+web/modules/contrib
+web/themes/contrib
+web/profiles/contrib
+web/libraries
+web/sites/default/files
+web/sites/default/settings.php
+web/sites/default/settings.local.php
+
+# Composer
+vendor/
+composer.lock
+
+# DDEV
+.ddev/.gitignore
+.ddev/import-db
+
+# Config overrides
+config/local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Drush
+drush/Commands/contrib/

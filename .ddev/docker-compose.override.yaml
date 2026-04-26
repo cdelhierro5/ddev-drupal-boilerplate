@@ -1,0 +1,15 @@
+version: "3.6"
+
+services:
+  web:
+    environment:
+      - DRUSH_OPTIONS_URI=${DDEV_PRIMARY_URL}
+    # Uncomment to enable Xdebug by default (slows performance)
+    # environment:
+    #   - PHP_IDE_CONFIG=serverName=${DDEV_SITENAME}
+
+  # Uncomment to add Redis cache backend
+  # redis:
+  #   image: redis:7-alpine
+  #   expose:
+  #     - "6379"

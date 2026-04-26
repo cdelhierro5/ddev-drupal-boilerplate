@@ -1,0 +1,38 @@
+#!/bin/bash
+
+## Description: Quick Drupal maintenance (cache clear, updates, config import)
+## Usage: drupal-maintain [cache|update|config-import|config-export]
+## Example: ddev drupal-maintain cache
+
+set -e
+
+ACTION=${1:-cache}
+
+case "$ACTION" in
+  cache)
+    echo "🔄 Clearing all caches..."
+    drush cr
+    echo "✅ Cache cleared."
+    ;;
+  update)
+    echo "📦 Running database updates..."
+    drush updb --yes
+    drush cr
+    echo "✅ Updates applied."
+    ;;
+  config-import)
+    echo "📥 Importing configuration..."
+    drush config:import --yes
+    drush cr
+    echo "✅ Config imported."
+    ;;
+  config-export)
+    echo "📤 Exporting configuration..."
+    drush config:export --yes
+    echo "✅ Config exported to /config/sync."
+    ;;
+  *)
+    echo "Usage: ddev drupal-maintain [cache|update|config-import|config-export]"
+    exit 1
+    ;;
+esac

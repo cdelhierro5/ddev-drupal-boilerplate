@@ -1,7 +1,7 @@
 # DDEV Drupal 10 Boilerplate
 
 > Drupal 10 local development environment ready in 3 commands.  
-> Built and maintained by [Carlos Del Hierro](https://www.carlosdelhierro.com) — Drupal Senior Developer with 15+ years of experience.
+> Built and maintained by [Carlos Del Hierro](https://www.carlosdelhierro.dev) — Drupal Senior Developer with 15+ years of experience.
 
 [![Drupal](https://img.shields.io/badge/Drupal-10.x-0678BE?style=flat-square&logo=drupal)](https://www.drupal.org)
 [![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?style=flat-square&logo=php)](https://www.php.net)
@@ -389,7 +389,7 @@ Edit `.ddev/commands/web/drupal-setup` and change the profile in the `drush site
 ## Author
 
 **Carlos Del Hierro** — Drupal Senior Developer
-🌐 [carlosdelhierro.com](https://www.carlosdelhierro.com)
+🌐 [carlosdelhierro.dev](https://www.carlosdelhierro.dev)
 💼 [LinkedIn](https://www.linkedin.com/in/carlosdelhierrodev)
 🐙 [GitHub](https://github.com/cdelhierro5)
 

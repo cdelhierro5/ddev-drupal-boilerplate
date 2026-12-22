@@ -1,5 +1,8 @@
 # DDEV Drupal 10 Boilerplate
 
+[![CI](https://github.com/cdelhierro5/ddev-drupal-boilerplate/actions/workflows/ci.yml/badge.svg)](https://github.com/cdelhierro5/ddev-drupal-boilerplate/actions/workflows/ci.yml)
+
+
 > Drupal 10 local development environment ready in 3 commands.  
 > Built and maintained by [Carlos Del Hierro](https://www.carlosdelhierro.dev) — Drupal Senior Developer with 15+ years of experience.
 
